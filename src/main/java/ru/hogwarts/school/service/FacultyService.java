@@ -1,6 +1,5 @@
 package ru.hogwarts.school.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.repository.FacultyRepository;
@@ -12,7 +11,7 @@ public class FacultyService {
 
     private final FacultyRepository facultyRepository;
 
-    @Autowired
+
     public FacultyService(FacultyRepository facultyRepository) {
         this.facultyRepository = facultyRepository;
     }
@@ -37,5 +36,7 @@ public class FacultyService {
         return facultyRepository.findAll();
     }
 
-
+    public List<Faculty>findFacultiesByNameOrColor(String query){
+        return facultyRepository.findByNameContainingIgnoreCaseOrColorContainingIgnoreCase(query,query);
+    }
 }
