@@ -15,8 +15,8 @@ public class Avatar {
     private long fileSize;
     private String mediaType;
 
-    @Lob
-    @Column(columnDefinition = "bytea")
+
+    @Column(name="data",columnDefinition = "bytea")
     private byte[] data;
 
     @OneToOne
