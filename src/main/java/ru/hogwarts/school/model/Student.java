@@ -18,6 +18,9 @@ public class Student {
     @JoinColumn(name = "faculty_id")
     private Faculty faculty;
 
+    @OneToOne(mappedBy = "student")
+    private Avatar avatar;
+
 
     public Student() {
     }
@@ -61,5 +64,11 @@ public class Student {
         return faculty;
     }
 
+    public Avatar getAvatar() {
+        return avatar;
+    }
 
+    public void setAvatar(Avatar avatar) {
+        this.avatar = avatar;
+    }
 }
