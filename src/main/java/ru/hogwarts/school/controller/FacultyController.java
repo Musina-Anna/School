@@ -3,6 +3,7 @@ package ru.hogwarts.school.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.hogwarts.school.model.Faculty;
+import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.service.FacultyService;
 
 import java.util.List;
@@ -33,22 +34,34 @@ public class FacultyController {
         return ResponseEntity.ok(faculty);
     }
 
-    // Обновление факультета
+
     @PutMapping
     public Faculty updateFaculty(@RequestBody Faculty faculty) {
         return facultyService.updateFaculty(faculty);
     }
 
-    // Удаление факультета
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteFaculty(@PathVariable Long id) {
         facultyService.deleteFaculty(id);
         return ResponseEntity.ok().build();
     }
 
-    // Получение всех факультетов (если нужно)
+
     @GetMapping
     public List<Faculty> getAllFaculties() {
         return facultyService.getAllFaculties();
+    }
+    @GetMapping("/search")
+    public List<Faculty>searchFaculties(@RequestParam String query){
+        return facultyService.findFacultiesByNameOrColor(query);
+    }
+    @GetMapping("{id}/students")
+    public ResponseEntity<List<Student>>getFacultyStudents(@PathVariable Long id){
+        Faculty faculty=facultyService.getFaculty(id);
+        if (faculty==null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(faculty.getStudents());
     }
 }
